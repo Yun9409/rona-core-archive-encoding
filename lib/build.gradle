@@ -1,0 +1,45 @@
+plugins {
+    id 'com.android.library'
+    id 'maven-publish'
+
+}
+
+android {
+    namespace = 'com.rona.core.archiveencoding'
+    compileSdk = 37
+    defaultConfig {
+        minSdk = 31
+        consumerProguardFiles 'consumer-rules.pro'
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_21
+        targetCompatibility JavaVersion.VERSION_21
+    }
+    publishing {
+        singleVariant('release') {}
+    }
+}
+
+dependencies {
+
+
+}
+
+afterEvaluate {
+    publishing {
+        publications {
+            release(MavenPublication) {
+                from components.release
+                groupId = 'com.rona'
+                artifactId = 'rona-core-archive-encoding'
+                version = project.findProperty('releaseVersion') ?: '1.0.0'
+            }
+        }
+        repositories {
+            maven {
+                name = 'localRepo'
+                url = uri("${buildDir}/m2")
+            }
+        }
+    }
+}
